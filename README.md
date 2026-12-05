@@ -72,9 +72,12 @@ Translations into languages other than English have not been reviewed by native 
 ```sh
 scripts/build-app.sh             # Build build/LingoPerch.app
 scripts/build-app.sh --install   # Copy to /Applications and relaunch
+scripts/build-app.sh --appstore PROFILE   # Build build/LingoPerch.pkg for the Mac App Store
 ```
 
 The build script signs the app with the App Sandbox entitlements in `scripts/LingoPerch.entitlements`. It uses a Developer ID Application certificate from your keychain if one is available, and falls back to ad-hoc signing otherwise. Override the signing identity with `CODESIGN_IDENTITY` and the bundle identifier with `BUNDLE_ID`.
+
+`--appstore` takes a Mac App Store Connect provisioning profile for the bundle identifier. It embeds the profile, signs the app with an Apple Distribution certificate, and signs the package with a 3rd Party Mac Developer Installer certificate. Set the version with `VERSION` and the build number with `BUILD_NUMBER`. The build number must increase with every upload of the same version.
 
 If the service does not appear in the Services list immediately after installation, run:
 
